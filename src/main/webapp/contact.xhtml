@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="./template.xhtml">
+
+    <ui:define name="content">
+
+        <h1 class="section-header">Contact Us</h1>
+        <p style="color: var(--colour-text-light); margin-bottom: 1.5rem;">
+            We'd love to hear from you. Visit us, give us a call, or drop us an email.
+        </p>
+
+        <div class="contact-grid">
+
+            <!-- Address -->
+            <div class="contact-card">
+                <span class="contact-icon">📍</span>
+                <h3>Our Location</h3>
+                <p>
+                    14 Harbourside Lane<br/>
+                    St Andrews, KY16 9AX<br/>
+                    Scotland, UK
+                </p>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-card">
+                <span class="contact-icon">📞</span>
+                <h3>Phone</h3>
+                <p>
+                    Reservations: +44 (0)1334 556 789<br/>
+                    General Enquiries: +44 (0)1334 556 790<br/>
+                    <br/>
+                    Lines open Mon–Fri, 9:00am – 9:00pm
+                </p>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-card">
+                <span class="contact-icon">✉️</span>
+                <h3>Email</h3>
+                <p>
+                    Reservations: <a href="mailto:reserve@savour.co.uk">reserve@savour.co.uk</a><br/>
+                    General: <a href="mailto:hello@savour.co.uk">hello@savour.co.uk</a><br/>
+                    Events: <a href="mailto:events@savour.co.uk">events@savour.co.uk</a>
+                </p>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="contact-card">
+                <span class="contact-icon">🕐</span>
+                <h3>Opening Hours</h3>
+                <p>
+                    Monday – Thursday: 12:00pm – 10:00pm<br/>
+                    Friday – Saturday: 11:00am – 11:00pm<br/>
+                    Sunday: 12:00pm – 9:00pm<br/>
+                    <br/>
+                    <em>Kitchen closes 30 minutes before closing time.</em>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Extra info block -->
+        <div class="contact-card mt-3" style="max-width: 600px;">
+            <span class="contact-icon">🅿️</span>
+            <h3>Getting Here</h3>
+            <p>
+                Free parking is available in the Harbourside car park opposite the restaurant.
+                We are also a 5-minute walk from St Andrews bus station and fully accessible by wheelchair.
+            </p>
+        </div>
+
+    </ui:define>
+
+</ui:composition>
+</html>

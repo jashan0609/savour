@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Savour Restaurant</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h:link outcome="index" value="🍽 Savour"/>
+        </div>
+        <ul class="navbar-links">
+            <li><h:link outcome="index" value="Home"/></li>
+            <li><h:link outcome="menu" value="Menu"/></li>
+            <li><h:link outcome="contact" value="Contact Us"/></li>
+
+            <!-- Show when NOT logged in -->
+            <ui:fragment rendered="#{!userBean.loggedIn}">
+                <li><h:link outcome="login" value="Login"/></li>
+                <li><h:link outcome="register" value="Register"/></li>
+            </ui:fragment>
+
+            <!-- Show when logged in -->
+            <ui:fragment rendered="#{userBean.loggedIn}">
+                <li class="navbar-welcome">
+                    Welcome, <strong>#{userBean.currentUser.username}</strong>
+                </li>
+                <ui:fragment rendered="#{userBean.currentUser.isAdmin}">
+                    <li><h:link outcome="admin" value="Admin"/></li>
+                </ui:fragment>
+                <li>
+                    <h:form styleClass="navbar-logout-form">
+                        <h:commandLink value="Logout" action="#{userBean.logout}" styleClass="navbar-logout"/>
+                    </h:form>
+                </li>
+            </ui:fragment>
+        </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT SLOT ===== -->
+    <main class="main-content">
+        <ui:insert name="content">
+            <!-- Page content goes here -->
+        </ui:insert>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 Savour Restaurant. All rights reserved.</p>
+    </footer>
+
+</h:body>
+</html>

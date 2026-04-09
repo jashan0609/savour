@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="./template.xhtml">
+
+    <ui:define name="content">
+
+        <h:form id="registerForm">
+            <div class="form-container">
+
+                <h2>Create Account</h2>
+
+                <!-- Global error (e.g. username taken) -->
+                <h:panelGroup rendered="#{not empty userBean.errorMessage}" layout="block">
+                    <div class="global-error">
+                        #{userBean.errorMessage}
+                    </div>
+                </h:panelGroup>
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <h:outputLabel for="fullName" value="Full Name *"/>
+                    <h:inputText id="fullName"
+                                 value="#{userBean.newUser.fullName}"
+                                 required="true"
+                                 requiredMessage="Full name is required."
+                                 styleClass="form-control"/>
+                    <h:message for="fullName" styleClass="form-error"/>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <h:outputLabel for="email" value="Email Address *"/>
+                    <h:inputText id="email"
+                                 value="#{userBean.newUser.email}"
+                                 required="true"
+                                 requiredMessage="Email address is required."
+                                 styleClass="form-control">
+                        <f:validateRegex pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"/>
+                    </h:inputText>
+                    <h:message for="email" styleClass="form-error"/>
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <h:outputLabel for="username" value="Username * (min. 4 characters)"/>
+                    <h:inputText id="username"
+                                 value="#{userBean.newUser.username}"
+                                 required="true"
+                                 requiredMessage="Username is required."
+                                 styleClass="form-control">
+                        <f:validateLength minimum="4" maximum="50"/>
+                    </h:inputText>
+                    <h:message for="username" styleClass="form-error"/>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <h:outputLabel for="password" value="Password * (min. 8 characters)"/>
+                    <h:inputSecret id="password"
+                                   value="#{userBean.newUser.password}"
+                                   required="true"
+                                   requiredMessage="Password is required."
+                                   styleClass="form-control">
+                        <f:validateLength minimum="8"/>
+                    </h:inputSecret>
+                    <h:message for="password" styleClass="form-error"/>
+                </div>
+
+                <!-- Submit -->
+                <h:commandButton value="Register"
+                                 action="#{userBean.register}"
+                                 styleClass="btn btn-primary form-submit"/>
+
+                <!-- Login link -->
+                <div class="form-link">
+                    Already have an account? <h:link outcome="login" value="Login here"/>
+                </div>
+
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>

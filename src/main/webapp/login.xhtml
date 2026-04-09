@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="./template.xhtml">
+
+    <ui:define name="content">
+
+        <h:form id="loginForm">
+            <div class="form-container">
+
+                <h2>Login</h2>
+
+                <!-- Global error message (wrong credentials) -->
+                <h:panelGroup rendered="#{not empty userBean.errorMessage}" layout="block">
+                    <div class="global-error">
+                        #{userBean.errorMessage}
+                    </div>
+                </h:panelGroup>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <h:outputLabel for="username" value="Username"/>
+                    <h:inputText id="username"
+                                 value="#{userBean.username}"
+                                 required="true"
+                                 requiredMessage="Please enter your username."
+                                 styleClass="form-control"/>
+                    <h:message for="username" styleClass="form-error"/>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <h:outputLabel for="password" value="Password"/>
+                    <h:inputSecret id="password"
+                                   value="#{userBean.password}"
+                                   required="true"
+                                   requiredMessage="Please enter your password."
+                                   styleClass="form-control"/>
+                    <h:message for="password" styleClass="form-error"/>
+                </div>
+
+                <!-- Submit -->
+                <h:commandButton value="Login"
+                                 action="#{userBean.login}"
+                                 styleClass="btn btn-primary form-submit"/>
+
+                <!-- Register link -->
+                <div class="form-link">
+                    Don't have an account? <h:link outcome="register" value="Register here"/>
+                </div>
+
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>

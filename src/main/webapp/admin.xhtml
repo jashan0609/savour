@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="./template.xhtml">
+
+    <ui:define name="content">
+
+        <h1 class="section-header">Admin — Manage Dishes</h1>
+
+        <!-- ===================================================
+             ADD / EDIT FORM
+             selectedDish.dishId == 0  → new dish (Add mode)
+             selectedDish.dishId  > 0  → existing dish (Edit mode)
+        ==================================================== -->
+        <h:form id="dishForm">
+
+            <div class="form-container" style="max-width:680px; margin: 1.5rem 0;">
+
+                <h2>
+                    <h:outputText value="Add New Dish"    rendered="#{dishBean.selectedDish.dishId == 0}"/>
+                    <h:outputText value="Edit Dish"       rendered="#{dishBean.selectedDish.dishId != 0}"/>
+                </h2>
+
+                <!-- Dish Name -->
+                <div class="form-group">
+                    <h:outputLabel for="dishName" value="Dish Name *"/>
+                    <h:inputText id="dishName"
+                                 value="#{dishBean.selectedDish.dishName}"
+                                 required="true"
+                                 requiredMessage="Dish name is required."
+                                 styleClass="form-control"/>
+                    <h:message for="dishName" styleClass="form-error"/>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <h:outputLabel for="description" value="Description *"/>
+                    <h:inputTextarea id="description"
+                                     value="#{dishBean.selectedDish.description}"
+                                     required="true"
+                                     requiredMessage="Description is required."
+                                     rows="3"
+                                     styleClass="form-control"/>
+                    <h:message for="description" styleClass="form-error"/>
+                </div>
+
+                <!-- Price -->
+                <div class="form-group">
+                    <h:outputLabel for="price" value="Price (£) *"/>
+                    <h:inputText id="price"
+                                 value="#{dishBean.selectedDish.price}"
+                                 required="true"
+                                 requiredMessage="Price is required."
+                                 styleClass="form-control">
+                        <f:convertNumber minFractionDigits="2" maxFractionDigits="2"/>
+                    </h:inputText>
+                    <h:message for="price" styleClass="form-error"/>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <h:outputLabel for="category" value="Category *"/>
+                    <h:selectOneMenu id="category"
+                                     value="#{dishBean.selectedDish.categoryId}"
+                                     required="true"
+                                     requiredMessage="Please select a category."
+                                     styleClass="form-control">
+                        <f:selectItem itemValue="0" itemLabel="-- Select Category --"/>
+                        <f:selectItems value="#{dishBean.categories}"
+                                       var="cat"
+                                       itemValue="#{cat.categoryId}"
+                                       itemLabel="#{cat.categoryName}"/>
+                    </h:selectOneMenu>
+                    <h:message for="category" styleClass="form-error"/>
+                </div>
+
+                <!-- Image URL (optional) -->
+                <div class="form-group">
+                    <h:outputLabel for="imageUrl" value="Image URL (optional)"/>
+                    <h:inputText id="imageUrl"
+                                 value="#{dishBean.selectedDish.imageUrl}"
+                                 styleClass="form-control"/>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+
+                    <!-- Add button — shown in Add mode -->
+                    <h:commandButton value="Add Dish"
+                                     action="#{dishBean.addDish}"
+                                     rendered="#{dishBean.selectedDish.dishId == 0}"
+                                     styleClass="btn btn-primary"/>
+
+                    <!-- Save button — shown in Edit mode -->
+                    <h:commandButton value="Save Changes"
+                                     action="#{dishBean.updateDish}"
+                                     rendered="#{dishBean.selectedDish.dishId != 0}"
+                                     styleClass="btn btn-accent"/>
+
+                    <!-- Cancel / Reset to blank form -->
+                    <h:commandButton value="Cancel"
+                                     action="#{dishBean.prepareNewDish}"
+                                     immediate="true"
+                                     styleClass="btn btn-sm"
+                                     style="background:#888;color:#fff;"/>
+
+                </div>
+
+            </div>
+
+        </h:form>
+
+        <!-- ===================================================
+             DISH TABLE (READ)
+        ==================================================== -->
+        <h2 class="section-header mt-3">All Dishes</h2>
+
+        <h:form id="tableForm">
+            <h:dataTable value="#{dishBean.dishes}"
+                         var="dish"
+                         styleClass="data-table"
+                         headerClass="data-table-header"
+                         rowClasses="data-table-row">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{dish.dishId}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    #{dish.dishName}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Description</f:facet>
+                    <span style="font-size:0.85rem;">#{dish.description}</span>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Price</f:facet>
+                    £#{dish.price}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Category ID</f:facet>
+                    #{dish.categoryId}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+                    <div style="display:flex; gap:0.4rem;">
+
+                        <!-- EDIT: loads dish into the form above -->
+                        <h:commandButton value="Edit"
+                                         action="#{dishBean.editDish(dish)}"
+                                         styleClass="btn btn-accent btn-sm"/>
+
+                        <!-- DELETE: removes the dish from DB -->
+                        <h:commandButton value="Delete"
+                                         action="#{dishBean.deleteDish(dish.dishId)}"
+                                         styleClass="btn btn-danger btn-sm"
+                                         onclick="return confirm('Delete #{dish.dishName}? This cannot be undone.')"/>
+
+                    </div>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>
